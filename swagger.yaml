@@ -1,0 +1,99 @@
+openapi: 3.0.0
+info:
+  title: Evidence pojistek API
+  version: "1.0"
+
+servers:
+  - url: http://localhost:3000
+
+paths:
+  /pojistky:
+    get:
+      summary: Vrátí seznam pojistek
+      responses:
+        "200":
+          description: OK
+
+    post:
+      summary: Vytvoří pojistku
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - cislo_pojistky
+                - typ
+                - pojistnik_jmeno
+                - predmet
+                - datum_od
+                - datum_do
+                - castka
+              properties:
+                cislo_pojistky:
+                  type: string
+                  example: "POJ001"
+                typ:
+                  type: string
+                  example: "auto"
+                pojistnik_jmeno:
+                  type: string
+                  example: "Jan Novak"
+                pojistnik_email:
+                  type: string
+                  example: "jan@example.com"
+                predmet:
+                  type: string
+                  example: "BMW X3"
+                datum_od:
+                  type: string
+                  example: "2025-01-01"
+                datum_do:
+                  type: string
+                  example: "2025-12-31"
+                castka:
+                  type: number
+                  example: 500000
+      responses:
+        "201":
+          description: Created
+
+  /udalosti:
+    get:
+      summary: Vrátí seznam pojistných událostí
+      responses:
+        "200":
+          description: OK
+
+    post:
+      summary: Vytvoří událost
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - pojistka_id
+                - popis
+                - datum_vzniku
+              properties:
+                pojistka_id:
+                  type: integer
+                  example: 1
+                popis:
+                  type: string
+                  example: "Prasklé čelní sklo"
+                datum_vzniku:
+                  type: string
+                  example: "2025-10-15"
+                misto:
+                  type: string
+                  example: "Praha"
+                skoda_castka:
+                  type: number
+                  example: 8000
+      responses:
+        "201":
+          description: Created
